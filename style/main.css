@@ -2,8 +2,12 @@
 :root {
 	--background-color: #000000;
 	--foreground-color: #EEEEEE;
+	--overlay-color: #00000088;
 	--yellow-color: #fff109;
 	--red-color: #b92a1d;
+	--link-color: #008080;
+	--linked-color: #483d8b;
+	--library-color: #111111;
 }
 
 @font-face {
@@ -28,6 +32,30 @@ body {
 	padding: 24px 0 0 0;
 }
 
+a:link {
+	color: var(--link-color);
+}
+
+a:visited {
+	color: var(--linked-color);
+}
+
+a:hover {
+	color: color-mix(in srgb, var(--link-color) 50%, var(--linked-color) 50%);
+}
+
+h1 {
+	font-family: 'veteran typewriter';
+	font-size: 2em;
+	margin: 0;
+}
+
+p {
+	font-family: 'veteran typewriter';
+	font-size: 2em;
+	margin: 1.5em;
+}
+
 div.title-block {
 	display: flex;
 	flex-direction: row;
@@ -42,8 +70,77 @@ div.center-block {
 	justify-content: center;
 	align-items: center;
 }
- 
-.links {
+
+div.games-block-header {
+	background-color: var(--library-color);
+	margin: 2.5em 0 0 0;
+	padding: 8px 4px;
+}
+
+div.games-block-header p {
+	margin: 16px 8px -8px 8px;
+}
+
+div.games-block {
+	background-color: color-mix(in srgb, var(--library-color) 50%, var(--background-color) 50%);
+	display: flex;
+	flex-wrap: wrap;
+	margin-left: -4px;
+	overflow: hidden;
+}
+
+div.games-block::after {
+	background-color: var(--library-color);
+	content: "";
+	display: block;
+	height: 40px;
+	margin-left: 4px;
+	width: 100vw;
+}
+
+div.games-block::before {
+	background-color: var(--library-color);
+	content: "";
+	display: block;
+	height: 8px;
+	margin-left: 4px;
+	width: 100vw;
+}
+
+div.game-block {
+	display: block;
+	margin: 0px 4px;
+	max-width: min(855px, 32vw);
+	min-width: 266px;
+}
+
+div.game-block::after, div.game-block::before {
+	background-color: var(--library-color);
+	content: "";
+	display: block;
+	height: 4px;
+	width: 100vw;
+}
+
+div.game-block img {
+	max-height: 15vw;
+	min-height: 125px;
+	height: 400px;
+}
+
+div.game-block p {
+	margin: 2px 8px 6px 8px;
+	font-size: max(min(2.4vw, 40px), 20px);
+}
+
+div.space {
+	height: 5em;
+}
+
+div.links {
+	background-color: var(--overlay-color);
+	display: flex;
+	flex-wrap: wrap;
 	position: fixed;
 	bottom: 24px;
 	left: 0;
@@ -51,7 +148,7 @@ div.center-block {
 	text-align: center;
 }
 
-.links a {
+div.links a {
 	display: inline-block;
 	margin: 0 8px;
 	padding: 10px 8px;
@@ -61,22 +158,15 @@ div.center-block {
 	text-decoration: none;
 }
 
-.links a:hover,
-.links a:focus {
+div.links a.important-link::before {
+	content: "";
+	display: inline list-item;
+	margin-right: 1em;
+}
+
+div.links a:hover, div.links a:focus {
 	background: transparent;
 	transform: none;
 	text-decoration: underline;
-}
-
-h1 {
-	font-family: 'veteran typewriter';
-	font-size: 2em;
-	margin: 0;
-}
-
-p {
-	font-family: 'veteran typewriter';
-	font-size: 2em;
-	margin: 1.5em;
 }
 
