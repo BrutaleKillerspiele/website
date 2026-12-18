@@ -128,6 +128,10 @@ div.game-block img {
 	height: 400px;
 }
 
+div.game-block img:hover {
+	filter: grayscale(10%) saturate(110%) brightness(1.1);
+}
+
 div.game-block p {
 	margin: 2px 8px 6px 8px;
 	font-size: max(min(2.4vw, 40px), 20px);
